@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lamp</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter
+          id="lens"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feImage
+            id="map"
+            preserveAspectRatio="none"
+            width="100%"
+            height="100%"
+            result="field"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="field"
+            scale="28"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <filter
+          id="barLens"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feImage
+            id="barMap"
+            preserveAspectRatio="none"
+            width="100%"
+            height="100%"
+            result="field"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="field"
+            scale="18"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="world">
+      <canvas id="land"></canvas><canvas id="motion"></canvas>
+      <div id="wall"></div>
+      <div id="warm"></div>
+    </div>
+    <main>
+      <button class="glass" id="clock" aria-label="时间"></button>
+      <div id="dock">
+        <button id="power" aria-label="开关灯" aria-pressed="false">
+          <svg><use href="#sun" /></svg>
+        </button>
+        <div id="level" class="glass">
+          <div id="track"><div id="fill"></div></div>
+          <input
+            type="range"
+            id="brightness"
+            step="any"
+            aria-label="亮度"
+            min="0"
+            max="100"
+            value="0"
+          />
+        </div>
+        <button id="max" aria-label="最大亮度">
+          <svg><use href="#sun" /></svg>
+        </button>
+      </div>
+    </main>
+    <div id="toast" role="status"></div>
+    <dialog autofocus id="panel" aria-label="壁纸">
+      <div id="veil"></div>
+      <div id="choices"></div>
+      <input
+        hidden
+        type="file"
+        id="file"
+        accept="image/jpeg,image/png,image/webp"
+      />
+    </dialog>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
